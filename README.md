@@ -3,6 +3,7 @@
 > **Category 2 (League of Legends): Macro Scouting & Draft Management System**
 > Built for the **Sky's The Limit 2026 — Cloud9 × JetBrains Hackathon**
 
+- **YouTube Demo Video (<3 min, running live on 728 GRID Series):** https://youtu.be/w-k54V6u4FQ
 - **Live Interactive Demo (100% Synthetic Data, No Login Required):** https://yolancallens.github.io/draftforge/
 - **JetBrains + AI Workflow Story (\$1,000 Bonus Prize):** [AI_SHOWCASE.md](AI_SHOWCASE.md)
 - **License:** [MIT](LICENSE)
