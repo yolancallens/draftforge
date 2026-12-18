@@ -4,7 +4,6 @@ import type {
   DraftEvalResponse,
   DraftRecommendation,
   PinchRoleCard,
-  PlayerChampStat,
   Role,
   RosterPlayer,
   SeriesPinchResponse,
@@ -90,15 +89,15 @@ const SYNTHETIC_SPECS: SyntheticTeamSpec[] = [
       games: 24,
       series: 8,
       wins: 16,
-      win_rate: 66.7,
+      win_rate: 0.667,
       blue_games: 13,
-      blue_wr: 69.2,
+      blue_wr: 0.692,
       red_games: 11,
-      red_wr: 63.6,
+      red_wr: 0.636,
       g12_games: 16,
-      g12_wr: 62.5,
+      g12_wr: 0.625,
       g3p_games: 8,
-      g3p_wr: 75.0,
+      g3p_wr: 0.75,
       latest_event: 'Synthetic Demo Cup 2026',
       latest_date: '2026-09-14',
       is_c9: true,
@@ -112,25 +111,25 @@ const SYNTHETIC_SPECS: SyntheticTeamSpec[] = [
     ],
     macro: {
       games: 24,
-      first_blood_rate: 62.5,
+      first_blood_rate: 0.625,
       avg_fb_sec: 258,
-      first_dragon_rate: 45.8,
-      first_voidgrub_rate: 70.8,
+      first_dragon_rate: 0.458,
+      first_voidgrub_rate: 0.708,
       avg_dragons: 2.4,
       avg_voidgrubs: 3.9,
       avg_heralds: 0.71,
       avg_barons: 0.88,
-      scuttle_top_share: 68.4,
-      scuttle_bot_share: 31.6,
+      scuttle_top_share: 0.684,
+      scuttle_bot_share: 0.316,
       scuttle_n: 38,
-      plates_top_share: 46.2,
-      plates_mid_share: 29.5,
-      plates_bot_share: 24.3,
+      plates_top_share: 0.462,
+      plates_mid_share: 0.295,
+      plates_bot_share: 0.243,
       plates_n: 78,
       avg_duration_min: 30.4,
-      early_wr: 72.7,
+      early_wr: 0.727,
       early_n: 11,
-      late_wr: 61.5,
+      late_wr: 0.615,
       late_n: 13,
       avg_kills: 15.8,
       avg_deaths: 10.9,
@@ -138,13 +137,13 @@ const SYNTHETIC_SPECS: SyntheticTeamSpec[] = [
     bans_by: [['Skarner', 14], ['Rumble', 11], ['Ryze', 9], ['Kalista', 8], ['Varus', 6]],
     bans_against: [['Vi', 12], ['Azir', 10], ['Ambessa', 9], ['Ezreal', 7], ['Rell', 6]],
     early_kills: [
-      { x: 3200, y: 11400, sec: 215, fb: true }, { x: 4100, y: 10900, sec: 260, fb: true },
-      { x: 4900, y: 9800, sec: 310, fb: false }, { x: 3600, y: 11800, sec: 245, fb: true },
-      { x: 7200, y: 7400, sec: 420, fb: false }, { x: 6800, y: 7900, sec: 390, fb: true },
-      { x: 5200, y: 9500, sec: 510, fb: false }, { x: 10900, y: 3800, sec: 480, fb: false },
-      { x: 11500, y: 3100, sec: 610, fb: false }, { x: 4400, y: 10200, sec: 350, fb: true },
-      { x: 3800, y: 11200, sec: 540, fb: false }, { x: 7600, y: 7100, sec: 295, fb: true },
-      { x: 5600, y: 8900, sec: 680, fb: false }, { x: 9600, y: 4900, sec: 720, fb: false },
+      { x: 0.21, y: 0.78, sec: 215, fb: true }, { x: 0.28, y: 0.73, sec: 260, fb: true },
+      { x: 0.33, y: 0.66, sec: 310, fb: false }, { x: 0.24, y: 0.81, sec: 245, fb: true },
+      { x: 0.48, y: 0.50, sec: 420, fb: false }, { x: 0.45, y: 0.54, sec: 390, fb: true },
+      { x: 0.35, y: 0.64, sec: 510, fb: false }, { x: 0.74, y: 0.26, sec: 480, fb: false },
+      { x: 0.78, y: 0.21, sec: 610, fb: false }, { x: 0.30, y: 0.69, sec: 350, fb: true },
+      { x: 0.25, y: 0.75, sec: 540, fb: false }, { x: 0.51, y: 0.48, sec: 295, fb: true },
+      { x: 0.38, y: 0.61, sec: 680, fb: false }, { x: 0.65, y: 0.33, sec: 720, fb: false },
     ],
   },
   {
@@ -154,15 +153,15 @@ const SYNTHETIC_SPECS: SyntheticTeamSpec[] = [
       games: 24,
       series: 8,
       wins: 13,
-      win_rate: 54.2,
+      win_rate: 0.542,
       blue_games: 11,
-      blue_wr: 63.6,
+      blue_wr: 0.636,
       red_games: 13,
-      red_wr: 46.2,
+      red_wr: 0.462,
       g12_games: 16,
-      g12_wr: 62.5,
+      g12_wr: 0.625,
       g3p_games: 8,
-      g3p_wr: 37.5,
+      g3p_wr: 0.375,
       latest_event: 'Synthetic Demo Cup 2026',
       latest_date: '2026-09-14',
       is_c9: false,
@@ -176,25 +175,25 @@ const SYNTHETIC_SPECS: SyntheticTeamSpec[] = [
     ],
     macro: {
       games: 24,
-      first_blood_rate: 45.8,
+      first_blood_rate: 0.458,
       avg_fb_sec: 312,
-      first_dragon_rate: 66.7,
-      first_voidgrub_rate: 37.5,
+      first_dragon_rate: 0.667,
+      first_voidgrub_rate: 0.375,
       avg_dragons: 3.1,
       avg_voidgrubs: 2.1,
       avg_heralds: 0.38,
       avg_barons: 0.63,
-      scuttle_top_share: 33.3,
-      scuttle_bot_share: 66.7,
+      scuttle_top_share: 0.333,
+      scuttle_bot_share: 0.667,
       scuttle_n: 36,
-      plates_top_share: 22.9,
-      plates_mid_share: 28.6,
-      plates_bot_share: 48.5,
+      plates_top_share: 0.229,
+      plates_mid_share: 0.286,
+      plates_bot_share: 0.485,
       plates_n: 70,
       avg_duration_min: 33.8,
-      early_wr: 37.5,
+      early_wr: 0.375,
       early_n: 8,
-      late_wr: 62.5,
+      late_wr: 0.625,
       late_n: 16,
       avg_kills: 13.4,
       avg_deaths: 13.1,
@@ -202,12 +201,12 @@ const SYNTHETIC_SPECS: SyntheticTeamSpec[] = [
     bans_by: [['Vi', 13], ['Azir', 11], ["K'Sante", 10], ['Ezreal', 7], ['Ambessa', 6]],
     bans_against: [['Skarner', 15], ['Rumble', 13], ['Varus', 10], ['Ryze', 8], ['Braum', 5]],
     early_kills: [
-      { x: 11200, y: 3400, sec: 240, fb: true }, { x: 11900, y: 2900, sec: 295, fb: true },
-      { x: 10300, y: 4200, sec: 360, fb: false }, { x: 11600, y: 3600, sec: 410, fb: true },
-      { x: 9800, y: 4600, sec: 455, fb: false }, { x: 10800, y: 3900, sec: 520, fb: false },
-      { x: 7500, y: 7300, sec: 330, fb: true }, { x: 8200, y: 6500, sec: 490, fb: false },
-      { x: 11400, y: 3100, sec: 615, fb: false }, { x: 4300, y: 10400, sec: 670, fb: false },
-      { x: 10500, y: 4400, sec: 280, fb: true }, { x: 12100, y: 2700, sec: 580, fb: false },
+      { x: 0.76, y: 0.23, sec: 240, fb: true }, { x: 0.81, y: 0.19, sec: 295, fb: true },
+      { x: 0.70, y: 0.29, sec: 360, fb: false }, { x: 0.79, y: 0.24, sec: 410, fb: true },
+      { x: 0.66, y: 0.32, sec: 455, fb: false }, { x: 0.73, y: 0.27, sec: 520, fb: false },
+      { x: 0.50, y: 0.49, sec: 330, fb: true }, { x: 0.55, y: 0.44, sec: 490, fb: false },
+      { x: 0.77, y: 0.21, sec: 615, fb: false }, { x: 0.29, y: 0.71, sec: 670, fb: false },
+      { x: 0.71, y: 0.30, sec: 280, fb: true }, { x: 0.82, y: 0.18, sec: 580, fb: false },
     ],
   },
   {
@@ -217,15 +216,15 @@ const SYNTHETIC_SPECS: SyntheticTeamSpec[] = [
       games: 20,
       series: 7,
       wins: 11,
-      win_rate: 55.0,
+      win_rate: 0.55,
       blue_games: 10,
-      blue_wr: 60.0,
+      blue_wr: 0.6,
       red_games: 10,
-      red_wr: 50.0,
+      red_wr: 0.5,
       g12_games: 14,
-      g12_wr: 57.1,
+      g12_wr: 0.571,
       g3p_games: 6,
-      g3p_wr: 50.0,
+      g3p_wr: 0.5,
       latest_event: 'Synthetic Demo Cup 2026',
       latest_date: '2026-09-12',
       is_c9: false,
@@ -239,25 +238,25 @@ const SYNTHETIC_SPECS: SyntheticTeamSpec[] = [
     ],
     macro: {
       games: 20,
-      first_blood_rate: 55.0,
+      first_blood_rate: 0.55,
       avg_fb_sec: 278,
-      first_dragon_rate: 55.0,
-      first_voidgrub_rate: 55.0,
+      first_dragon_rate: 0.55,
+      first_voidgrub_rate: 0.55,
       avg_dragons: 2.7,
       avg_voidgrubs: 3.1,
       avg_heralds: 0.55,
       avg_barons: 0.7,
-      scuttle_top_share: 52.0,
-      scuttle_bot_share: 48.0,
+      scuttle_top_share: 0.52,
+      scuttle_bot_share: 0.48,
       scuttle_n: 25,
-      plates_top_share: 33.3,
-      plates_mid_share: 38.9,
-      plates_bot_share: 27.8,
+      plates_top_share: 0.333,
+      plates_mid_share: 0.389,
+      plates_bot_share: 0.278,
       plates_n: 54,
       avg_duration_min: 31.6,
-      early_wr: 55.6,
+      early_wr: 0.556,
       early_n: 9,
-      late_wr: 54.5,
+      late_wr: 0.545,
       late_n: 11,
       avg_kills: 14.5,
       avg_deaths: 12.6,
@@ -265,10 +264,10 @@ const SYNTHETIC_SPECS: SyntheticTeamSpec[] = [
     bans_by: [['Orianna', 10], ['Skarner', 9], ['Ambessa', 8], ['Vi', 7], ['Varus', 6]],
     bans_against: [['Kalista', 11], ['Yone', 9], ['Rakan', 8], ['Gnar', 6], ['Syndra', 5]],
     early_kills: [
-      { x: 7300, y: 7400, sec: 230, fb: true }, { x: 6900, y: 7800, sec: 280, fb: true },
-      { x: 7700, y: 7000, sec: 345, fb: false }, { x: 4600, y: 10100, sec: 410, fb: false },
-      { x: 10200, y: 4500, sec: 470, fb: true }, { x: 6400, y: 8200, sec: 520, fb: false },
-      { x: 8100, y: 6800, sec: 610, fb: false },
+      { x: 0.49, y: 0.50, sec: 230, fb: true }, { x: 0.46, y: 0.53, sec: 280, fb: true },
+      { x: 0.52, y: 0.47, sec: 345, fb: false }, { x: 0.31, y: 0.68, sec: 410, fb: false },
+      { x: 0.69, y: 0.31, sec: 470, fb: true }, { x: 0.43, y: 0.55, sec: 520, fb: false },
+      { x: 0.55, y: 0.46, sec: 610, fb: false },
     ],
   },
 ];
@@ -284,14 +283,14 @@ function buildRoster(spec: SyntheticTeamSpec): RosterPlayer[] {
     role: r.role,
     games: r.games,
     wins: r.wins,
-    win_rate: Number(((r.wins / Math.max(1, r.games)) * 100).toFixed(1)),
+    win_rate: Number((r.wins / Math.max(1, r.games)).toFixed(3)),
     unique_champions: r.pool.length,
     champions: r.pool.map(([champ, g, w, kda], idx) => ({
       champion: champ,
       icon: iconUrl(champ),
       games: g,
       wins: w,
-      win_rate: Number(((w / Math.max(1, g)) * 100).toFixed(1)),
+      win_rate: Number((w / Math.max(1, g)).toFixed(3)),
       kda,
       g12_games: Math.max(1, Math.round(g * (idx < 2 ? 0.8 : 0.45))),
       g3p_games: Math.max(0, g - Math.max(1, Math.round(g * (idx < 2 ? 0.8 : 0.45)))),
@@ -310,26 +309,26 @@ function computePinch(enemyTeamId: string, lockedList: string[]): SeriesPinchRes
     const top2Wins = top2.reduce((s, c) => s + c.wins, 0);
     const offGames = off.reduce((s, c) => s + c.games, 0);
     const offWins = off.reduce((s, c) => s + c.wins, 0);
-    const top2Share = Number(((top2Games / Math.max(1, p.games)) * 100).toFixed(1));
-    const top2Wr = Number((((top2Wins + 2) / (top2Games + 4)) * 100).toFixed(1));
-    const offWr = Number((((offWins + 2) / (offGames + 4)) * 100).toFixed(1));
-    const cliff = Number(Math.max(0, top2Wr - offWr).toFixed(1));
+    const top2Share = Number((top2Games / Math.max(1, p.games)).toFixed(3));
+    const top2Wr = Number(((top2Wins + 2) / (top2Games + 4)).toFixed(3));
+    const offWr = Number(((offWins + 2) / (offGames + 4)).toFixed(3));
+    const cliffPct = Number((Math.max(0, top2Wr - offWr) * 100).toFixed(1));
 
     const available = p.champions.filter((c) => !locked.has(c.champion));
     const lockedHits = p.champions.filter((c) => locked.has(c.champion)).map((c) => c.champion);
     const provenRemaining = available.filter((c) => c.games >= 2).length;
     const lockedComfortCount = top2.filter((c) => locked.has(c.champion)).length;
     const availGames = available.reduce((s, c) => s + c.games, 0);
-    const comfortLeftShare = Number(((availGames / Math.max(1, p.games)) * 100).toFixed(1));
+    const comfortLeftShare = Number((availGames / Math.max(1, p.games)).toFixed(3));
 
     const risk = Math.min(
       98,
       Math.max(
         12,
         Math.round(
-          top2Share * 0.42 +
+          top2Share * 42 +
             lockedComfortCount * 16 +
-            cliff * 1.15 +
+            cliffPct * 1.15 +
             Math.max(0, 4 - provenRemaining) * 9,
         ),
       ),
@@ -337,7 +336,7 @@ function computePinch(enemyTeamId: string, lockedList: string[]): SeriesPinchRes
 
     const coachNote =
       risk >= 65
-        ? `High Fearless pinch target: ${p.player_name} relies ${top2Share}% on top-2 picks (${top2.map((c) => c.champion).join('/')}) with a -${cliff}% off-comfort drop.`
+        ? `High Fearless pinch target: ${p.player_name} relies ${Math.round(top2Share * 100)}% on top-2 picks (${top2.map((c) => c.champion).join('/')}) with a -${cliffPct}% off-comfort drop.`
         : `Moderate depth (${provenRemaining} proven picks left). Target ${available[0]?.champion ?? 'comfort'} in Phase 2 bans.`;
 
     return {
@@ -349,7 +348,7 @@ function computePinch(enemyTeamId: string, lockedList: string[]): SeriesPinchRes
       top2_share: top2Share,
       top2_wr: top2Wr,
       off_comfort_wr: offWr,
-      wr_cliff_pct: cliff,
+      wr_cliff_pct: cliffPct,
       proven_remaining: provenRemaining,
       locked_comfort_count: lockedComfortCount,
       comfort_left_share: comfortLeftShare,
@@ -434,11 +433,11 @@ export const syntheticApi = {
           picks: c.picks,
           bans: c.bans,
           wins: c.wins,
-          win_rate: Number((((c.wins + 2) / (c.picks + 4)) * 100).toFixed(1)),
-          presence: Number(Math.min(95, ((c.picks + c.bans) / 34) * 100).toFixed(1)),
+          win_rate: Number(((c.wins + 2) / (c.picks + 4)).toFixed(3)),
+          presence: Number(Math.min(0.95, (c.picks + c.bans) / 34).toFixed(3)),
           g12_picks: g12,
           g3p_picks: g3p,
-          fearless_surge: Number(((g3p / Math.max(1, c.picks)) * 100 - 30).toFixed(1)),
+          fearless_surge: Number(((g3p / Math.max(1, c.picks)) - 0.3).toFixed(3)),
         };
       })
       .sort((a, b) => b.presence - a.presence);
@@ -461,32 +460,34 @@ export const syntheticApi = {
     );
     const topPicks = [...allPicks].sort((a, b) => b.games - a.games).slice(0, 10);
     const fearlessPivots = [...allPicks].sort((a, b) => b.g3p_games - a.g3p_games).slice(0, 6);
+    const topScuttlePct = Math.round(spec.macro.scuttle_top_share * 100);
+    const botScuttlePct = 100 - topScuttlePct;
     const insights: TeamScouting['insights'] = [
       {
         tag: 'PATHING',
         severity: 'high',
         title:
-          spec.macro.scuttle_top_share >= 55
-            ? `Heavy Topside Jungle Pathing (${spec.macro.scuttle_top_share}% Top Scuttle)`
-            : `Heavy Botside Jungle Pathing (${spec.macro.scuttle_bot_share}% Bot Scuttle)`,
+          topScuttlePct >= 55
+            ? `Heavy Topside Jungle Pathing (${topScuttlePct}% Top Scuttle)`
+            : `Heavy Botside Jungle Pathing (${botScuttlePct}% Bot Scuttle)`,
         detail:
-          spec.macro.scuttle_top_share >= 55
-            ? `Prioritizes Voidgrubs (${spec.macro.first_voidgrub_rate}% first-grub) and Top plates (${spec.macro.plates_top_share}%). Draft resilient weakside top or match topside 2v2 skirmish.`
-            : `Plays through Bot plates (${spec.macro.plates_bot_share}%) and First Dragon (${spec.macro.first_dragon_rate}%). Punish early topside Grub windows or lock double-range bot.`,
+          topScuttlePct >= 55
+            ? `Prioritizes Voidgrubs (${Math.round(spec.macro.first_voidgrub_rate * 100)}% first-grub) and Top plates (${Math.round(spec.macro.plates_top_share * 100)}%). Draft resilient weakside top or match topside 2v2 skirmish.`
+            : `Plays through Bot plates (${Math.round(spec.macro.plates_bot_share * 100)}%) and First Dragon (${Math.round(spec.macro.first_dragon_rate * 100)}%). Punish early topside Grub windows or lock double-range bot.`,
         sample_n: spec.macro.scuttle_n,
       },
       {
         tag: 'FEARLESS',
-        severity: spec.summary.g3p_wr !== null && spec.summary.g3p_wr < 50 ? 'high' : 'medium',
-        title: `Game 3+ Fearless Trend: ${spec.summary.g3p_wr ?? 50}% WR (n=${spec.summary.g3p_games})`,
-        detail: `Compares ${spec.summary.g12_wr}% Games 1–2 WR against ${spec.summary.g3p_wr ?? 50}% in deep Fearless games. Pinch high-concentration comfort roles early.`,
+        severity: spec.summary.g3p_wr !== null && spec.summary.g3p_wr < 0.5 ? 'high' : 'medium',
+        title: `Game 3+ Fearless Trend: ${Math.round((spec.summary.g3p_wr ?? 0.5) * 100)}% WR (n=${spec.summary.g3p_games})`,
+        detail: `Compares ${Math.round(spec.summary.g12_wr * 100)}% Games 1–2 WR against ${Math.round((spec.summary.g3p_wr ?? 0.5) * 100)}% in deep Fearless games. Pinch high-concentration comfort roles early.`,
         sample_n: spec.summary.g3p_games,
       },
       {
         tag: 'TEMPO',
         severity: 'medium',
-        title: `Average Game Duration ${spec.macro.avg_duration_min}m · ${spec.macro.first_blood_rate}% First Blood`,
-        detail: `Early-game WR (<30m): ${spec.macro.early_wr}% (n=${spec.macro.early_n}) vs Late-game WR: ${spec.macro.late_wr}% (n=${spec.macro.late_n}).`,
+        title: `Average Game Duration ${spec.macro.avg_duration_min}m · ${Math.round(spec.macro.first_blood_rate * 100)}% First Blood`,
+        detail: `Early-game WR (≤29m): ${Math.round((spec.macro.early_wr ?? 0.5) * 100)}% (n=${spec.macro.early_n}) vs Late-game WR: ${Math.round((spec.macro.late_wr ?? 0.5) * 100)}% (n=${spec.macro.late_n}).`,
         sample_n: spec.macro.games,
       },
     ];
@@ -499,21 +500,24 @@ export const syntheticApi = {
         champion,
         icon: iconUrl(champion),
         count,
-        rate: Number(((count / spec.summary.games) * 100).toFixed(1)),
+        rate: Number((count / spec.summary.games).toFixed(3)),
       })),
       bans_against: spec.bans_against.map(([champion, count]) => ({
         champion,
         icon: iconUrl(champion),
         count,
-        rate: Number(((count / spec.summary.games) * 100).toFixed(1)),
+        rate: Number((count / spec.summary.games).toFixed(3)),
       })),
-      first_picks: topPicks.slice(0, 5).map((p) => ({
-        champion: p.champion,
-        icon: p.icon,
-        count: Math.max(2, Math.round(p.games * 0.5)),
-        rate: Number(((Math.max(2, Math.round(p.games * 0.5)) / spec.summary.games) * 100).toFixed(1)),
-        win_rate: p.win_rate,
-      })),
+      first_picks: topPicks.slice(0, 5).map((p) => {
+        const cnt = Math.max(2, Math.round(p.games * 0.5));
+        return {
+          champion: p.champion,
+          icon: p.icon,
+          count: cnt,
+          rate: Number((cnt / spec.summary.games).toFixed(3)),
+          win_rate: p.win_rate,
+        };
+      }),
       top_picks: topPicks,
       fearless_pivots: fearlessPivots,
       early_kills: spec.early_kills,
@@ -577,13 +581,19 @@ export const syntheticApi = {
     const blueRoles = assignRoles(body.picks_blue);
     const redRoles = assignRoles(body.picks_red);
 
-    const baseline = Number(((blue.summary.blue_wr - red.summary.red_wr) * 0.22).toFixed(1));
+    const baseline = Number(((blue.summary.blue_wr - red.summary.red_wr) * 22).toFixed(1));
     const blueMasteryAvg =
       body.picks_blue.reduce((s, ch) => s + (champRating(blue, ch).wr - 0.5) * 28, 0) -
       body.picks_red.reduce((s, ch) => s + (champRating(red, ch).wr - 0.5) * 28, 0);
     const playerMastery = Number(blueMasteryAvg.toFixed(1));
     const synergy = Number(((body.picks_blue.length - body.picks_red.length) * 0.6 + (body.picks_blue.length >= 2 ? 1.4 : 0)).toFixed(1));
-    const counters = Number(((body.bans_blue.filter((b) => red.bans_against.some(([c]) => c === b)).length - body.bans_red.filter((b) => blue.bans_against.some(([c]) => c === b)).length) * 1.1).toFixed(1));
+    const counters = Number(
+      (
+        (body.bans_blue.filter((b) => red.bans_against.some(([c]) => c === b)).length -
+          body.bans_red.filter((b) => blue.bans_against.some(([c]) => c === b)).length) *
+        1.1
+      ).toFixed(1),
+    );
 
     const enemyPinch = computePinch(red.summary.team_id, [...unavailable]);
     const ourPinch = computePinch(blue.summary.team_id, [...unavailable]);
@@ -607,13 +617,14 @@ export const syntheticApi = {
         for (const rc of [...pinchTarget.roles].sort((a, b) => b.collapse_risk - a.collapse_risk)) {
           for (const st of rc.top_available.slice(0, 2)) {
             if (unavailable.has(st.champion)) continue;
-            const delta = Number((1.4 + (st.win_rate - 48) * 0.08 + rc.collapse_risk * 0.02).toFixed(1));
+            const wrPct = Math.round(st.win_rate * 100);
+            const delta = Number((1.4 + (wrPct - 48) * 0.08 + rc.collapse_risk * 0.02).toFixed(1));
             candidates.push({
               ch: st.champion,
               role: rc.role,
               score: delta,
               n: st.games,
-              reason: `Pinches ${enemy.summary.name} ${rc.player_name} (${rc.role}, ${st.win_rate}% WR, Collapse Risk ${rc.collapse_risk}/100).`,
+              reason: `Pinches ${enemy.summary.name} ${rc.player_name} (${rc.role}, ${wrPct}% WR, Collapse Risk ${rc.collapse_risk}/100).`,
             });
           }
         }
@@ -641,14 +652,14 @@ export const syntheticApi = {
           if (!openRoles.includes(r.role)) continue;
           for (const [ch, g, w] of r.pool) {
             if (unavailable.has(ch)) continue;
-            const wr = Number((((w + 2) / (g + 4)) * 100).toFixed(1));
-            const delta = Number((1.1 + (wr - 50) * 0.14).toFixed(1));
+            const wrPct = Number((((w + 2) / (g + 4)) * 100).toFixed(1));
+            const delta = Number((1.1 + (wrPct - 50) * 0.14).toFixed(1));
             candidates.push({
               ch,
               role: r.role,
               score: delta,
               n: g,
-              reason: `High-mastery ${r.role} comfort for ${r.player_name} (${w}-${g - w}, ${wr}% smoothed WR).`,
+              reason: `High-mastery ${r.role} comfort for ${r.player_name} (${w}-${g - w}, ${wrPct}% smoothed WR).`,
             });
           }
         }
@@ -710,8 +721,8 @@ export const syntheticApi = {
       locked_count: body.fearless_locked.length,
       bullets: [
         `Priority Fearless Pinch: Attack ${topTarget?.player_name ?? 'Enemy Carry'} (${topTarget?.role ?? 'JGL'}, Collapse Risk ${topTarget?.collapse_risk ?? 75}/100) by removing ${topTarget?.top_available.slice(0, 2).map((c) => c.champion).join(' / ') || 'remaining comfort'}.`,
-        `Early Jungle Map Bias: ${enemy.summary.name} leans ${enemy.macro.scuttle_bot_share >= 55 ? `${enemy.macro.scuttle_bot_share}% Botside Scuttle & ${enemy.macro.first_dragon_rate}% First Dragon` : `${enemy.macro.scuttle_top_share}% Topside Scuttle & ${enemy.macro.first_voidgrub_rate}% First Voidgrubs`} — set Level-1 ward timers accordingly.`,
-        `Game ${body.game_number} Side/Tempo Edge: ${our.summary.name} holds a ${our.summary.g3p_wr ?? 65}% Game 3+ Fearless WR vs ${enemy.summary.name}'s ${enemy.summary.g3p_wr ?? 40}%. Force comfort bans in Phase 1 and secure scaling mid/bot prio.`,
+        `Early Jungle Map Bias: ${enemy.summary.name} leans ${enemy.macro.scuttle_bot_share >= 0.55 ? `${Math.round(enemy.macro.scuttle_bot_share * 100)}% Botside Scuttle & ${Math.round(enemy.macro.first_dragon_rate * 100)}% First Dragon` : `${Math.round(enemy.macro.scuttle_top_share * 100)}% Topside Scuttle & ${Math.round(enemy.macro.first_voidgrub_rate * 100)}% First Voidgrubs`} — set Level-1 ward timers accordingly.`,
+        `Game ${body.game_number} Side/Tempo Edge: ${our.summary.name} holds a ${Math.round((our.summary.g3p_wr ?? 0.65) * 100)}% Game 3+ Fearless WR vs ${enemy.summary.name}'s ${Math.round((enemy.summary.g3p_wr ?? 0.4) * 100)}%. Force comfort bans in Phase 1 and secure scaling mid/bot prio.`,
       ],
       llm_summary: null,
     };
