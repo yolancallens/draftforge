@@ -493,6 +493,27 @@ body {
 
 .briefing-box { border-color: rgba(52, 211, 153, 0.45); background: rgba(16, 185, 129, 0.07); }
 .brief-list { padding-left: 18px; display: flex; flex-direction: column; gap: 7px; font-size: 13.5px; line-height: 1.45; }
+.briefing-actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+.copy-status { font-size: 11px; }
+.copy-status.copied { color: var(--emerald); }
+.copy-status.error { color: var(--red); }
+
+.history-panel { padding: 14px; }
+.history-series-list { display: flex; flex-direction: column; gap: 8px; }
+.history-series { background: var(--surface-2); border: 1px solid var(--border); border-radius: 9px; padding: 9px 11px; }
+.history-series-head, .history-game-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.history-series-head { margin-bottom: 6px; font-size: 12px; }
+.history-series-head span { color: var(--muted); font-size: 11px; }
+.history-game-list { display: flex; flex-direction: column; gap: 5px; }
+.history-game { display: flex; flex-direction: column; gap: 3px; border-top: 1px solid var(--border); padding-top: 5px; font-size: 11.5px; }
+.history-game-head { color: #cbd5e1; }
+.history-result { flex: 0 0 auto; font-size: 9px; font-weight: 800; letter-spacing: 0.05em; }
+.history-result.win { color: var(--emerald); }
+.history-result.loss { color: var(--red); }
+.history-draft { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; color: var(--muted); line-height: 1.4; overflow-wrap: anywhere; }
+.history-draft strong { color: #cbd5e1; }
+.history-message { color: var(--muted); font-size: 12px; }
+.history-message.error { color: var(--red); }
 
 .pinch-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
 .pinch-card {

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { Flame, FileText, Lock, ShieldCheck, Target } from 'lucide-react';
+import { Copy, Flame, FileText, History, Lock, ShieldCheck, Target } from 'lucide-react';
 import { api } from '../api';
-import type { BriefingResponse, SeriesPinchResponse, TeamScouting } from '../types';
+import type { BriefingResponse, SeriesPinchResponse, TeamScouting, TeamSeriesHistory } from '../types';
 import { ChampAvatar } from './DraftRoom';
 
 interface Props {
@@ -21,6 +21,10 @@ export const SeriesPinchView: React.FC<Props> = ({
   const [pinchData, setPinchData] = useState<SeriesPinchResponse | null>(null);
   const [briefing, setBriefing] = useState<BriefingResponse | null>(null);
   const [loadingBrief, setLoadingBrief] = useState(false);
+  const [copyStatus, setCopyStatus] = useState<'copied' | 'error' | null>(null);
+  const [seriesHistory, setSeriesHistory] = useState<TeamSeriesHistory | null>(null);
+  const [loadingHistory, setLoadingHistory] = useState(false);
+  const [historyError, setHistoryError] = useState(false);
 
   const enemyId = enemyScouting?.team.team_id;
   const combinedLocked = [...new Set([...fearlessLocked, ...extraPinches])];
@@ -39,6 +43,31 @@ export const SeriesPinchView: React.FC<Props> = ({
     return () => { alive = false; };
   }, [enemyId, combinedLocked.join(',')]);
 
+  useEffect(() => {
+    if (!enemyId) {
+      setSeriesHistory(null);
+      setLoadingHistory(false);
+      setHistoryError(false);
+      return;
+    }
+
+    let active = true;
+    setSeriesHistory(null);
+    setLoadingHistory(true);
+    setHistoryError(false);
+    api.seriesHistory(enemyId)
+      .then((res) => {
+        if (active) setSeriesHistory(res);
+      })
+      .catch(() => {
+        if (active) setHistoryError(true);
+      })
+      .finally(() => {
+        if (active) setLoadingHistory(false);
+      });
+    return () => { active = false; };
+  }, [enemyId]);
+
   const toggleSimPinch = (champ: string) => {
     setExtraPinches((prev) => (prev.includes(champ) ? prev.filter((c) => c !== champ) : [...prev, champ]));
   };
@@ -46,6 +75,7 @@ export const SeriesPinchView: React.FC<Props> = ({
   const handleBriefing = async () => {
     if (!enemyId) return;
     setLoadingBrief(true);
+    setCopyStatus(null);
     try {
       const res = await api.briefing({
         our_team_id: ourTeamId,
@@ -60,11 +90,32 @@ export const SeriesPinchView: React.FC<Props> = ({
     }
   };
 
+  const handleCopyBrief = async () => {
+    if (!briefing) return;
+    const markdown = [
+      '# 10-Second Coach Brief',
+      '',
+      `**Matchup:** ${briefing.our_team} vs ${briefing.enemy_team}`,
+      `**Game:** Fearless Game ${briefing.game_number}`,
+      `**Fearless lockouts factored:** ${briefing.locked_count}`,
+      '',
+      ...briefing.bullets.map((bullet) => `- ${bullet}`),
+    ].join('\n');
+
+    try {
+      await navigator.clipboard.writeText(markdown);
+      setCopyStatus('copied');
+    } catch {
+      setCopyStatus('error');
+    }
+  };
+
   if (!enemyScouting) {
     return <div className="panel">Loading opponent scouting dossier...</div>;
   }
 
   const { team, insights, bans_against, first_picks, fearless_pivots } = enemyScouting;
+  const currentSeriesHistory = seriesHistory?.team_id === enemyId ? seriesHistory : null;
 
   return (
     <div className="pinch-view">
@@ -97,7 +148,17 @@ export const SeriesPinchView: React.FC<Props> = ({
               <ShieldCheck size={16} className="accent-emerald" />
               <span>PRE-STAGE COACH BRIEF — {briefing.our_team} vs {briefing.enemy_team} (Game {briefing.game_number})</span>
             </div>
-            <span className="hint-tag">{briefing.locked_count} Fearless lockouts factored</span>
+            <div className="briefing-actions">
+              <span className="hint-tag">{briefing.locked_count} Fearless lockouts factored</span>
+              <button className="btn secondary" onClick={handleCopyBrief}>
+                <Copy size={14} /> Copy Brief (Markdown)
+              </button>
+              {copyStatus && (
+                <span className={`copy-status ${copyStatus}`} role="status">
+                  {copyStatus === 'copied' ? 'Copied to clipboard' : 'Clipboard unavailable'}
+                </span>
+              )}
+            </div>
           </div>
           <ul className="brief-list">
             {briefing.bullets.map((b, i) => (
@@ -106,6 +167,50 @@ export const SeriesPinchView: React.FC<Props> = ({
           </ul>
         </section>
       )}
+
+      <section className="panel history-panel" aria-labelledby="history-title">
+        <div className="panel-title-row">
+          <div className="panel-title" id="history-title">
+            <History size={16} className="accent-sky" />
+            <span>Recent Pro Series (Fearless History)</span>
+          </div>
+          <span className="hint-tag">Latest indexed series and team-side draft</span>
+        </div>
+        {loadingHistory ? (
+          <p className="history-message">Loading recent series...</p>
+        ) : historyError ? (
+          <p className="history-message error">Could not load recent series history.</p>
+        ) : currentSeriesHistory && currentSeriesHistory.series.length > 0 ? (
+          <div className="history-series-list">
+            {currentSeriesHistory.series.map((series) => (
+              <article className="history-series" key={series.series_id}>
+                <div className="history-series-head">
+                  <strong>{series.event || series.series_id}</strong>
+                  <span>{series.started_at.slice(0, 10)}</span>
+                </div>
+                <div className="history-game-list">
+                  {series.games.map((game) => (
+                    <div className="history-game" key={game.game_id}>
+                      <div className="history-game-head">
+                        <span>Game {game.game_number} · {game.side.toUpperCase()} vs {game.opponent}</span>
+                        <span className={`history-result ${game.won ? 'win' : 'loss'}`}>
+                          {game.won ? 'WIN' : 'LOSS'}
+                        </span>
+                      </div>
+                      <div className="history-draft">
+                        <span><strong>Bans:</strong> {game.bans.length ? game.bans.join(', ') : '—'}</span>
+                        <span><strong>Picks:</strong> {game.picks.length ? game.picks.join(', ') : '—'}</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+        ) : currentSeriesHistory ? (
+          <p className="history-message">No recent indexed pro series for this team.</p>
+        ) : null}
+      </section>
 
       {/* ORIGINAL TWIST #1: 5-Role Series Pinch Pool Collapse Cards */}
       <section className="panel">

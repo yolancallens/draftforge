@@ -111,6 +111,29 @@ export interface TeamScouting {
   insights: CoachInsight[];
 }
 
+export interface SeriesHistoryGame {
+  game_id: string;
+  game_number: number;
+  started_at: string;
+  side: 'blue' | 'red';
+  opponent_id: string;
+  opponent: string;
+  won: boolean;
+  bans: string[];
+  picks: string[];
+}
+
+export interface TeamSeriesHistory {
+  team_id: string;
+  team_name: string;
+  series: {
+    series_id: string;
+    started_at: string;
+    event: string;
+    games: SeriesHistoryGame[];
+  }[];
+}
+
 export interface PinchRoleCard {
   role: Role;
   player_id: string;

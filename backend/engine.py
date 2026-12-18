@@ -78,6 +78,7 @@ class DraftForgeEngine:
         self.total_games = 0
         self.total_series = 0
         self.teams: Dict[str, dict] = {}
+        self.team_series_history: Dict[str, List[dict]] = {}
         self.champions: Dict[str, dict] = {}
         self.team_rosters: Dict[str, Dict[str, dict]] = {}
         self.team_champ_stats: Dict[str, Dict[str, dict]] = defaultdict(dict)
@@ -106,6 +107,57 @@ class DraftForgeEngine:
         self.total_games = len(games)
         self.total_series = len({g["series_id"] for g in games})
         game_by_id = {g["game_id"]: g for g in games}
+
+        drafts_by_game_team: Dict[Tuple[str, str], List[dict]] = defaultdict(list)
+        for draft in drafts:
+            drafts_by_game_team[(draft["game_id"], draft["team_id"])].append(draft)
+
+        series_by_team: Dict[str, Dict[str, dict]] = defaultdict(dict)
+        for game in games:
+            for team_id, side, opponent_id, opponent_name in (
+                (game["blue_team_id"], "blue", game["red_team_id"], game["red_team_name"]),
+                (game["red_team_id"], "red", game["blue_team_id"], game["blue_team_name"]),
+            ):
+                series_id = game["series_id"]
+                series = series_by_team[team_id].setdefault(series_id, {
+                    "series_id": series_id,
+                    "started_at": game["started_at"] or "",
+                    "event": game["event"],
+                    "games": [],
+                })
+                started_at = game["started_at"] or ""
+                if started_at >= series["started_at"]:
+                    series["started_at"] = started_at
+                    series["event"] = game["event"]
+
+                actions = sorted(
+                    drafts_by_game_team.get((game["game_id"], team_id), []),
+                    key=lambda action: (action["seq"] is None, action["seq"] or 0),
+                )
+                series["games"].append({
+                    "game_id": game["game_id"],
+                    "game_number": int(game["game_number"]),
+                    "started_at": started_at,
+                    "side": side,
+                    "opponent_id": opponent_id,
+                    "opponent": opponent_name,
+                    "won": game["winner_team_id"] == team_id,
+                    "bans": [action["champion"] for action in actions if action["action_type"] == "ban"],
+                    "picks": [action["champion"] for action in actions if action["action_type"] == "pick"],
+                })
+
+        self.team_series_history = {}
+        for team_id, team_series in series_by_team.items():
+            sorted_series = list(team_series.values())
+            for series in sorted_series:
+                series["games"].sort(
+                    key=lambda game: (game["game_number"], game["started_at"], game["game_id"])
+                )
+            sorted_series.sort(
+                key=lambda series: (series["started_at"], series["series_id"]),
+                reverse=True,
+            )
+            self.team_series_history[team_id] = sorted_series
 
         # 1. Team summaries, side splits, macro stats, fearless game splits
         t_acc: Dict[str, dict] = defaultdict(lambda: {
@@ -444,8 +496,8 @@ class DraftForgeEngine:
             for r in ROLES:
                 cands = [
                     x for x in by_role.get(r, [])
-                    if not (x["player_name"].lower().startswith("lectest") or x["player_name"].lower().startswith("test"))
-                ] or by_role.get(r, [])
+                    if not (str(x["player_name"] or "").lower().startswith(("lectest", "test")))
+                ]
                 if cands:
                     max_g = max(x["games"] for x in cands)
                     latest_year = max(x["latest_at"][:4] for x in cands)
@@ -469,6 +521,15 @@ class DraftForgeEngine:
 
     def list_champions(self) -> List[dict]:
         return sorted(self.champions.values(), key=lambda c: (-c["presence"], -c["picks"], c["name"]))
+
+    def get_team_series_history(self, team_id: str) -> dict:
+        if team_id not in self.teams:
+            raise KeyError(f"Unknown team_id: {team_id}")
+        return {
+            "team_id": team_id,
+            "team_name": self.teams[team_id]["name"],
+            "series": self.team_series_history.get(team_id, [])[:8],
+        }
 
     def get_team_scouting(self, team_id: str) -> dict:
         if team_id not in self.teams:

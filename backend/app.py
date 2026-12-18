@@ -109,6 +109,14 @@ def team_scouting(team_id: str) -> dict:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
 
 
+@app.get("/api/teams/{team_id}/series-history")
+def team_series_history(team_id: str) -> dict:
+    try:
+        return engine.get_team_series_history(team_id)
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+
 @app.get("/api/matchup/pinch")
 def series_pinch(
     enemy_team_id: str = Query(...),

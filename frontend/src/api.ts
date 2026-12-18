@@ -3,6 +3,7 @@ import type {
   ChampionMeta,
   DraftEvalResponse,
   SeriesPinchResponse,
+  TeamSeriesHistory,
   TeamScouting,
   TeamSummary,
 } from './types';
@@ -20,6 +21,7 @@ export const api = {
   teams: () => getJson<{ teams: TeamSummary[] }>('/api/teams').then((d) => d.teams),
   champions: () => getJson<{ champions: ChampionMeta[] }>('/api/champions').then((d) => d.champions),
   scouting: (teamId: string) => getJson<TeamScouting>(`/api/teams/${encodeURIComponent(teamId)}/scouting`),
+  seriesHistory: (teamId: string) => getJson<TeamSeriesHistory>(`/api/teams/${encodeURIComponent(teamId)}/series-history`),
   pinch: (enemyTeamId: string, locked: string[]) =>
     getJson<SeriesPinchResponse>(`/api/matchup/pinch?enemy_team_id=${encodeURIComponent(enemyTeamId)}&locked=${encodeURIComponent(locked.join(','))}`),
   evaluateDraft: (body: {
